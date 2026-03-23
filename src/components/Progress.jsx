@@ -1,17 +1,22 @@
-function Progress({ current, total }) {
-  const pct = Math.round((current / total) * 100);
+import { memo } from 'react';
+
+const Progress = memo(function Progress({ current, total }) {
+  const percentage = Math.round((current / total) * 100);
   
   return (
     <div className="progress-wrap">
       <div className="progress-label">
-        <span>QUESTION {Math.min(current + 1, total)} OF {total}</span>
-        <span>{pct}%</span>
+        <span>QUESTION {current} OF {total}</span>
+        <span>{percentage}%</span>
       </div>
-      <div className="progress-bar">
-        <div className="progress-fill" style={{ width: `${pct}%` }}></div>
+      <div className="progress-track">
+        <div 
+          className="progress-fill" 
+          style={{ width: `${percentage}%` }}
+        />
       </div>
     </div>
   );
-}
+});
 
 export default Progress;

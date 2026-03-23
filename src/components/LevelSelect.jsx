@@ -1,11 +1,13 @@
-function LevelSelect({ mode, onModeChange }) {
-  const modes = [
-    { id: 'add', label: '➕ Adding' },
-    { id: 'sub', label: '➖ Take Away' },
-    { id: 'mix', label: '🎲 Mixed' },
-    { id: 'spell', label: '🔤 Spelling' },
-  ];
+import { memo } from 'react';
 
+const modes = [
+  { id: 'add', label: '➕ Adding' },
+  { id: 'sub', label: '➖ Take Away' },
+  { id: 'mix', label: '🎲 Mixed' },
+  { id: 'spell', label: '🔤 Spelling' },
+];
+
+const LevelSelect = memo(function LevelSelect({ mode, onModeChange }) {
   return (
     <div className="level-select">
       {modes.map(m => (
@@ -19,6 +21,6 @@ function LevelSelect({ mode, onModeChange }) {
       ))}
     </div>
   );
-}
+});
 
 export default LevelSelect;

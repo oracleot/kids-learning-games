@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import '../App.css';
 
-function Header({ stars, streak }) {
+const Header = memo(function Header({ stars, streak }) {
   return (
     <header className="header">
       <div className="logo-section">
@@ -12,18 +13,18 @@ function Header({ stars, streak }) {
       
       <div className="score-bar">
         <div className="score-item">
-          <span className="icon">⭐</span>
+          <span className="icon star-icon">⭐</span>
           <span>{stars}</span>
-          <span style={{color:'#ccc',fontSize:'11px'}}>STARS</span>
+          <span className="score-label">STARS</span>
         </div>
         <div className="score-item">
-          <span className="icon">🔥</span>
+          <span className="icon streak-icon">🔥</span>
           <span>{streak}</span>
-          <span style={{color:'#ccc',fontSize:'11px'}}>STREAK</span>
+          <span className="score-label">STREAK</span>
         </div>
       </div>
     </header>
   );
-}
+});
 
 export default Header;

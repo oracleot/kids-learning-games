@@ -1,12 +1,17 @@
+/* Import Google Fonts for Kids-Friendly Typography */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+  font-family: 'Nunito', 'Comic Sans MS', 'Chalkboard SE', sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {

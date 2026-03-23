@@ -1,12 +1,57 @@
-function RoundComplete({ emoji, title, starsEarned, correctThisRound, onPlayAgain }) {
+import { memo, useMemo } from 'react';
+
+const emojis = ['✨', '🌟', '⭐', '💫', '✦', '★', '☆'];
+
+const StarsBurst = memo(function StarsBurst() {
+  const stars = useMemo(() => {
+    return [...Array(12)].map((_, i) => ({
+      key: i,
+      emoji: emojis[i % emojis.length],
+      delay: `${i * 0.1}s`,
+      angle: `${i * 30}deg`,
+    }));
+  }, []);
+  
+  return (
+    <div className="stars-burst">
+      {stars.map(({ key, emoji, delay, angle }) => (
+        <span
+          key={key}
+          className="burst-star"
+          style={{
+            '--delay': delay,
+            '--angle': angle,
+          }}
+        >
+          {emoji}
+        </span>
+      ))}
+    </div>
+  );
+});
+
+const RoundComplete = memo(function RoundComplete({ 
+  emoji, 
+  title, 
+  starsEarned, 
+  correctThisRound, 
+  onPlayAgain 
+}) {
+  const stars = useMemo(() => {
+    return [...Array(5)].map((_, i) => ({
+      key: i,
+      filled: i < starsEarned,
+    }));
+  }, [starsEarned]);
+
   return (
     <div className="round-complete">
       <StarsBurst />
       <div className="result-emoji">{emoji}</div>
       <div className="result-title">{title}</div>
       <div className="stars-earned">
-        {[...Array(3)].map((_, i) => (
-          <span key={i} className={`star ${i < starsEarned ? 'filled' : ''}`}>
+        {stars.map(({ key, filled }) => (
+          <span key={key} className={`star ${filled ? 'filled' : ''}`}>
             ⭐
           </span>
         ))}
@@ -19,27 +64,6 @@ function RoundComplete({ emoji, title, starsEarned, correctThisRound, onPlayAgai
       </button>
     </div>
   );
-}
-
-function StarsBurst() {
-  const emojis = ['✨', '🌟', '⭐', '💫', '✦', '★', '☆'];
-  
-  return (
-    <div className="stars-burst">
-      {[...Array(12)].map((_, i) => (
-        <span
-          key={i}
-          className="burst-star"
-          style={{
-            '--delay': `${i * 0.1}s`,
-            '--angle': `${i * 30}deg`,
-          }}
-        >
-          {emojis[i % emojis.length]}
-        </span>
-      ))}
-    </div>
-  );
-}
+});
 
 export default RoundComplete;
