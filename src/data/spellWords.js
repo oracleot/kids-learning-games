@@ -1,0 +1,36 @@
+export const SPELL_WORDS = [
+  // CVC — short vowels
+  { word:'CAT',  pic:'🐱', missing:1, hint:'Short A  •  C _ T' },
+  { word:'DOG',  pic:'🐶', missing:1, hint:'Short O  •  D _ G' },
+  { word:'SUN',  pic:'☀️', missing:1, hint:'Short U  •  S _ N' },
+  { word:'HEN',  pic:'🐔', missing:1, hint:'Short E  •  H _ N' },
+  { word:'PIG',  pic:'🐷', missing:1, hint:'Short I  •  P _ G' },
+  { word:'BUS',  pic:'🚌', missing:1, hint:'Short U  •  B _ S' },
+  { word:'CUP',  pic:'☕', missing:1, hint:'Short U  •  C _ P' },
+  { word:'HAT',  pic:'🎩', missing:1, hint:'Short A  •  H _ T' },
+  { word:'BED',  pic:'🛏️', missing:1, hint:'Short E  •  B _ D' },
+  { word:'MAP',  pic:'🗺️', missing:1, hint:'Short A  •  M _ P' },
+  { word:'LOG',  pic:'🪵', missing:1, hint:'Short O  •  L _ G' },
+  { word:'FAN',  pic:'💨', missing:1, hint:'Short A  •  F _ N' },
+  // CVCe — long vowels (magic e / VCV pattern)
+  { word:'CAKE', pic:'🎂', missing:1, hint:'Long A!  •  C _ K E' },
+  { word:'BIKE', pic:'🚲', missing:1, hint:'Long I!  •  B _ K E' },
+  { word:'KITE', pic:'🪁', missing:1, hint:'Long I!  •  K _ T E' },
+  { word:'ROSE', pic:'🌹', missing:1, hint:'Long O!  •  R _ S E' },
+  { word:'BONE', pic:'🦴', missing:1, hint:'Long O!  •  B _ N E' },
+  { word:'TUNE', pic:'🎵', missing:1, hint:'Long U!  •  T _ N E' },
+  { word:'PINE', pic:'🌲', missing:1, hint:'Long I!  •  P _ N E' },
+  { word:'CAVE', pic:'🦇', missing:1, hint:'Long A!  •  C _ V E' },
+  // First-letter missing
+  { word:'CAT',  pic:'🐱', missing:0, hint:'_ A T' },
+  { word:'SUN',  pic:'☀️', missing:0, hint:'_ U N' },
+  { word:'PIG',  pic:'🐷', missing:0, hint:'_ I G' },
+  { word:'BED',  pic:'🛏️', missing:0, hint:'_ E D' },
+  { word:'HAT',  pic:'🎩', missing:0, hint:'_ A T' },
+  // Last-letter missing
+  { word:'DOG',  pic:'🐶', missing:2, hint:'D O _' },
+  { word:'CAT',  pic:'🐱', missing:2, hint:'C A _' },
+  { word:'BUS',  pic:'🚌', missing:2, hint:'B U _' },
+  { word:'HEN',  pic:'🐔', missing:2, hint:'H E _' },
+  { word:'PIG',  pic:'🐷', missing:2, hint:'P I _' },
+];
